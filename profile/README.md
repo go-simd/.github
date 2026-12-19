@@ -93,7 +93,7 @@ such. The credibility is the honesty.
 | [**int8dot**](https://github.com/go-simd/int8dot) | int8 quantized dot (`Dot`/`DotUint8`/`DotU8S8`) | INT8 multiply-accumulate for ML embeddings, bit-exact vs scalar; **amd64 AVX2 ~4×**; arm64 NEON kernel on **Go 1.27** (`VSMULL`/`VUMULL`; scalar on stable Go ≤ 1.26) | [![CI](https://github.com/go-simd/int8dot/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/int8dot/actions/workflows/ci.yml) ![cov](https://img.shields.io/badge/coverage-100%25-brightgreen) |
 | [**gf256**](https://github.com/go-simd/gf256) | GF(2^8) multiply / multiply-accumulate (`MulSlice`/`MulAddSlice`) | the Reed-Solomon inner loops over byte slices, poly 0x11D (ISA-L, klauspost, Backblaze field); AVX2/SSSE3 and arm64 NEON nibble-table kernels; the GFNI tier is self-checked and **not yet run on real hardware** | [![CI](https://github.com/go-simd/gf256/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/gf256/actions/workflows/ci.yml) |
 | [**gf65536**](https://github.com/go-simd/gf65536) | GF(2^16) region multiply / multiply-accumulate | PAR2 / Reed-Solomon field (poly 0x1100B), split-table kernels on all 6 arches; **amd64 AVX2 ~2.0× the SSSE3 kernel**; non-amd64/arm64 arches QEMU-tested, not timed | [![CI](https://github.com/go-simd/gf65536/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/gf65536/actions/workflows/ci.yml) |
-| [**boxfilter**](https://github.com/go-simd/boxfilter) | area-averaging (box) RGBA8 downscale (`AccumPremul`/`SumGroups`/`SumBlocks`) | premultiplied alpha in exact integer arithmetic, bit-identical to scalar; arm64 NEON (Go 1.27+) and amd64 AVX2 (CI runners only), scalar elsewhere; **M4 one core 3.9–6.4× scalar**, **0.38–0.97 of Pillow's time** through go-widgets/painter | [![CI](https://github.com/go-simd/boxfilter/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/boxfilter/actions/workflows/ci.yml) |
+| [**boxfilter**](https://github.com/go-simd/boxfilter) | area-averaging (box) RGBA8 downscale (`AccumPremul`/`SumGroups`/`SumBlocks`) | premultiplied alpha in exact integer arithmetic, bit-identical to scalar; arm64 NEON (Go 1.27+) and amd64 AVX2 (CI runners only), scalar elsewhere; **M4 Max one core 3.9–6.4× scalar**, **0.38–0.97 of Pillow's time** through go-widgets/painter | [![CI](https://github.com/go-simd/boxfilter/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/boxfilter/actions/workflows/ci.yml) ![cov](https://img.shields.io/badge/coverage-100%25-brightgreen) |
 | [**jsonvalidate**](https://github.com/go-simd/jsonvalidate) | `encoding/json.Valid` | **byte-identical verdict** to `encoding/json.Valid`; **only SIMD JSON validator on all 6 arches** (simdjson-go is amd64-only); SIMD string/space scans, **~1.4× on string-heavy JSON** (honest: number-/structure-heavy stays scalar) | [![CI](https://github.com/go-simd/jsonvalidate/actions/workflows/ci.yml/badge.svg)](https://github.com/go-simd/jsonvalidate/actions/workflows/ci.yml) ![cov](https://img.shields.io/badge/coverage-100%25-brightgreen) |
 
 > **base64**, **base32**, **hex**, **ascii85**, **ascii**, **utf8**,
@@ -103,8 +103,8 @@ such. The credibility is the honesty.
 > **arm64 only** since the stdlib IEEE path is already hardware-assisted
 > everywhere else. **matchlen**, **bitpack**, **popcount**, **histogram**,
 > **streamvbyte**, **xxhash**, **floats**, **bitset**, **int8dot**,
-> **levenshtein** accelerate primitives the standard library exposes only
-> per-word or not at all, with an oracle as the reference. Across the org,
+> **levenshtein**, **gf256**, **gf65536**, **boxfilter** accelerate primitives
+> the standard library exposes only per-word or not at all, with an oracle as the reference. Across the org,
 > **ppc64le, riscv64 and loong64 are now natively measured on real silicon**
 > (GCC Compile Farm — POWER9, SpacemiT X60 RVV 1.0, Loongson 3A5000); **most
 > repos are now natively measured on real IBM z15** too (`jsonvalidate` and
